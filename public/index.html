@@ -12,8 +12,12 @@
     }
 
     :root {
-      --ink: #000;
-      --paper: #fff;
+      --ink: #121212;
+      --paper: #fffdf9;
+      --pop: #ff4f3f;
+      --sun: #ffd84d;
+      --sky: #62d7ff;
+      --shadow: 6px 6px 0 var(--ink);
     }
 
     html, body {
@@ -27,6 +31,10 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      background-image:
+        linear-gradient(90deg, rgba(18, 18, 18, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(18, 18, 18, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
 
     header {
@@ -35,6 +43,7 @@
       align-items: center;
       padding: 1.25rem 1.5rem;
       border-bottom: 2px solid var(--ink);
+      background: var(--paper);
     }
 
     header .brand {
@@ -57,30 +66,56 @@
       align-items: center;
       text-align: center;
       padding: 3rem 1.5rem;
-      gap: 2.5rem;
+      gap: 1.6rem;
     }
 
     .big-no {
       font-size: clamp(3.5rem, 12vw, 8rem);
       font-weight: 800;
       line-height: 0.95;
-      letter-spacing: -0.03em;
+      letter-spacing: 0;
       user-select: none;
+      text-shadow: 5px 5px 0 var(--sun), 10px 10px 0 var(--sky);
+    }
+
+    .badge {
+      border: 2px solid var(--ink);
+      background: var(--sun);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.45rem 0.7rem;
+      text-transform: uppercase;
+      transform: rotate(-1.5deg);
     }
 
     .reason {
       max-width: 34rem;
       font-size: clamp(1.1rem, 2.5vw, 1.5rem);
       line-height: 1.5;
-      min-height: 4.5rem;
+      min-height: 6.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--ink);
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      width: min(100%, 38rem);
+    }
+
+    .reason.pop {
+      animation: pop-in 180ms ease-out;
     }
 
     .meta {
       font-size: 0.75rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      opacity: 0.6;
       min-height: 1em;
+      font-weight: 700;
+      color: var(--pop);
     }
 
     .controls {
@@ -89,41 +124,48 @@
       justify-content: center;
       align-items: center;
       gap: 0.75rem;
+      width: min(100%, 42rem);
     }
 
     button, select {
       font-family: inherit;
-      font-size: 0.9rem;
-      letter-spacing: 0.05em;
+      font-size: 0.92rem;
+      letter-spacing: 0;
       border: 2px solid var(--ink);
-      background: var(--paper);
+      background: #fff;
       color: var(--ink);
-      padding: 0.75rem 1.5rem;
+      padding: 0.85rem 1.1rem;
       cursor: pointer;
-      border-radius: 0;
+      border-radius: 8px;
       appearance: none;
       -webkit-appearance: none;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 800;
+      min-height: 3rem;
+      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
     }
 
     button.primary {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--pop);
+      color: #fff;
       text-transform: uppercase;
       font-weight: 700;
+      min-width: 12rem;
     }
 
     button:hover, select:hover {
-      background: var(--ink);
-      color: var(--paper);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
     button.primary:hover {
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--ink);
+      color: #fff;
     }
 
     button:active {
-      transform: translateY(1px);
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
     select {
@@ -134,7 +176,7 @@
     }
 
     select:hover {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fff'/%3E%3C/svg%3E");
+      background-color: var(--sun);
     }
 
     footer {
@@ -146,6 +188,7 @@
       gap: 0.5rem;
       font-size: 0.75rem;
       letter-spacing: 0.05em;
+      background: var(--paper);
     }
 
     footer a {
@@ -159,7 +202,9 @@
       transform: translateX(-50%);
       background: var(--ink);
       color: var(--paper);
-      padding: 0.5rem 1rem;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--pop);
+      padding: 0.75rem 1rem;
       font-size: 0.8rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -171,6 +216,34 @@
     .copied.show {
       opacity: 1;
     }
+
+    @keyframes pop-in {
+      0% {
+        transform: scale(0.98) rotate(-0.4deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      header,
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .big-no {
+        text-shadow: 3px 3px 0 var(--sun), 6px 6px 0 var(--sky);
+      }
+
+      button,
+      select,
+      button.primary {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -180,15 +253,16 @@
   </header>
 
   <main>
+    <div class="badge">boundary generator, unfortunately online</div>
     <div class="big-no">NO,<br>ACTUALLY.</div>
-    <p class="reason" id="reason">Press the button to get told no.</p>
+    <p class="reason" id="reason">Press the big red button and receive a professionally unserious no.</p>
     <div class="meta" id="meta"></div>
     <div class="controls">
       <select id="tone" aria-label="Filter by tone">
         <option value="">any tone</option>
       </select>
-      <button class="primary" id="another">Say no</button>
-      <button id="copy">Copy</button>
+      <button class="primary" id="another">Deploy a no</button>
+      <button id="copy">Steal this no</button>
     </div>
   </main>
 
@@ -205,8 +279,16 @@
     const toneEl = document.getElementById('tone');
     const signatureEl = document.getElementById('signature');
     const copiedEl = document.getElementById('copied');
+    const anotherButton = document.getElementById('another');
     let reasons = [];
     let profile = {};
+    const buttonLabels = [
+      'Deploy a no',
+      'Summon refusal',
+      'Reject politely',
+      'Generate audacity',
+      'Nope again'
+    ];
 
     function normalizeReasons(items, fallbackTone = 'classic') {
       return items
@@ -276,15 +358,19 @@
       const reason = pickReason(tone);
       reasonEl.textContent = reason.text;
       metaEl.textContent = unique([reason.tone, ...reason.tags]).join(' · ');
+      anotherButton.textContent = buttonLabels[Math.floor(Math.random() * buttonLabels.length)];
+      reasonEl.classList.remove('pop');
+      requestAnimationFrame(() => reasonEl.classList.add('pop'));
     }
 
-    document.getElementById('another').addEventListener('click', getNo);
+    anotherButton.addEventListener('click', getNo);
     toneEl.addEventListener('change', getNo);
 
     document.getElementById('copy').addEventListener('click', async () => {
       const text = reasonEl.textContent;
       try {
         await navigator.clipboard.writeText(text);
+        copiedEl.textContent = 'Copied. Dangerous.';
         copiedEl.classList.add('show');
         setTimeout(() => copiedEl.classList.remove('show'), 1200);
       } catch (err) {
