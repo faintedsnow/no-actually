@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No, Actually</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #000;
+      --paper: #fff;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    header .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    header .owner {
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      gap: 2.5rem;
+    }
+
+    .big-no {
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      user-select: none;
+    }
+
+    .reason {
+      max-width: 34rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      line-height: 1.5;
+      min-height: 4.5rem;
+    }
+
+    .meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      min-height: 1em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    button, select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      border-radius: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    button.primary {
+      background: var(--ink);
+      color: var(--paper);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    button:hover, select:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    button.primary:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    select {
+      padding-right: 2.25rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23000'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+    }
+
+    select:hover {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fff'/%3E%3C/svg%3E");
+    }
+
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer a {
+      color: var(--ink);
+    }
+
+    .copied {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .copied.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">No, Actually</span>
+    <span class="owner">by suji_lament</span>
+  </header>
+
+  <main>
+    <div class="big-no">NO,<br>ACTUALLY.</div>
+    <p class="reason" id="reason">Press the button to get told no.</p>
+    <div class="meta" id="meta"></div>
+    <div class="controls">
+      <select id="tone" aria-label="Filter by tone">
+        <option value="">any tone</option>
+      </select>
+      <button class="primary" id="another">Say no</button>
+      <button id="copy">Copy</button>
+    </div>
+  </main>
+
+  <footer>
+    <span id="signature"></span>
+    <span>API: <a href="/no">/no</a> · <a href="/tones">/tones</a> · <a href="/api">/api</a></span>
+  </footer>
+
+  <div class="copied" id="copied">Copied</div>
+
+  <script>
+    const reasonEl = document.getElementById('reason');
+    const metaEl = document.getElementById('meta');
+    const toneEl = document.getElementById('tone');
+    const signatureEl = document.getElementById('signature');
+    const copiedEl = document.getElementById('copied');
+
+    async function loadTones() {
+      try {
+        const res = await fetch('/tones');
+        const data = await res.json();
+        for (const tone of data.tones) {
+          const opt = document.createElement('option');
+          opt.value = tone;
+          opt.textContent = tone;
+          toneEl.appendChild(opt);
+        }
+      } catch (err) {
+        console.error('Could not load tones', err);
+      }
+    }
+
+    async function getNo() {
+      const tone = toneEl.value;
+      const url = tone ? `/no?tone=${encodeURIComponent(tone)}` : '/no';
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        reasonEl.textContent = data.reason;
+        metaEl.textContent = [...new Set([data.tone, ...(data.tags || [])])].filter(Boolean).join(' · ');
+        if (data.signature) signatureEl.textContent = data.signature;
+      } catch (err) {
+        reasonEl.textContent = 'Even the server said no. Try again.';
+        metaEl.textContent = '';
+      }
+    }
+
+    document.getElementById('another').addEventListener('click', getNo);
+    toneEl.addEventListener('change', getNo);
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      const text = reasonEl.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        copiedEl.classList.add('show');
+        setTimeout(() => copiedEl.classList.remove('show'), 1200);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+    });
+
+    loadTones();
+    getNo();
+  </script>
+</body>
+</html>

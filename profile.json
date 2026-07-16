@@ -1,0 +1,69 @@
+{
+  "serviceName": "No, Actually",
+  "ownerName": "suji_lament",
+  "vibe": "warm, direct, lightly unhinged, and producer-approved",
+  "defaultTone": "warm",
+  "signature": "no, actually. love, suji_lament",
+  "reasons": [
+    {
+      "text": "I would love to, but I promised my couch we would see this through together, and it remembers betrayal.",
+      "tone": "warm",
+      "tags": ["personal", "boundaries"]
+    },
+    {
+      "text": "I appreciate the invite, but my social battery is at 1% and the charger has been missing since 2019. Presumed dead.",
+      "tone": "warm",
+      "tags": ["personal", "rest"]
+    },
+    {
+      "text": "No. And before you ask, also no. I pre-recorded that one.",
+      "tone": "direct",
+      "tags": ["personal", "work"]
+    },
+    {
+      "text": "I am on a strict no-new-obligations diet, and my doctor (me, in a lab coat I do not own) is extremely firm about it.",
+      "tone": "direct",
+      "tags": ["focus", "work"]
+    },
+    {
+      "text": "My calendar saw your request, screamed, threw itself off the desk, and is now pressing charges.",
+      "tone": "playful",
+      "tags": ["personal", "calendar"]
+    },
+    {
+      "text": "Future me asked for fewer side quests, and honestly, they have suffered enough. I've seen the footage.",
+      "tone": "playful",
+      "tags": ["personal", "focus"]
+    },
+    {
+      "text": "I cannot give this the attention it deserves, which is to say: none whatsoever. I measured.",
+      "tone": "work",
+      "tags": ["work", "professional"]
+    },
+    {
+      "text": "Thanks for thinking of me. I have now also thought about it, screamed briefly into a pillow, and the answer is no.",
+      "tone": "work",
+      "tags": ["work", "professional"]
+    },
+    {
+      "text": "Request received. Response: 404, motivation not found. It was last seen boarding a bus.",
+      "tone": "dev",
+      "tags": ["dev", "work"]
+    },
+    {
+      "text": "Returning HTTP 403: boundary required. Do not retry. Do not exponential backoff. The server has feelings and they are no.",
+      "tone": "dev",
+      "tags": ["dev", "playful"]
+    },
+    {
+      "text": "Can't, I'm in the studio arguing with a hi-hat pattern, and I refuse to let it win.",
+      "tone": "producer",
+      "tags": ["producer", "studio"]
+    },
+    {
+      "text": "No session for me today. I opened my project file, it said 'missing samples: 214', and I simply closed the laptop and left the country emotionally.",
+      "tone": "producer",
+      "tags": ["producer", "studio"]
+    }
+  ]
+}

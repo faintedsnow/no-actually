@@ -1,0 +1,16 @@
+{
+  "name": "no-actually",
+  "version": "1.0.0",
+  "description": "No, Actually: a personalized API and tiny web page that returns funny, warm, direct, chaotic, dev-friendly, and producer-friendly ways to say no. Inspired by no-as-a-service.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "suji_lament",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.0.0"
+  }
+}
