@@ -194,7 +194,7 @@
 
   <footer>
     <span id="signature"></span>
-    <span>API: <a href="/no">/no</a> · <a href="/tones">/tones</a> · <a href="/api">/api</a></span>
+    <span>Static, server-free, and still saying no.</span>
   </footer>
 
   <div class="copied" id="copied">Copied</div>
@@ -205,35 +205,77 @@
     const toneEl = document.getElementById('tone');
     const signatureEl = document.getElementById('signature');
     const copiedEl = document.getElementById('copied');
+    let reasons = [];
+    let profile = {};
+
+    function normalizeReasons(items, fallbackTone = 'classic') {
+      return items
+        .map((item) => {
+          if (typeof item === 'string') {
+            return {
+              text: item,
+              tone: fallbackTone,
+              tags: []
+            };
+          }
+
+          return {
+            text: item.text || item.reason,
+            tone: item.tone || fallbackTone,
+            tags: Array.isArray(item.tags) ? item.tags : []
+          };
+        })
+        .filter((item) => item.text);
+    }
+
+    function unique(values) {
+      return [...new Set(values.filter(Boolean))].sort();
+    }
+
+    function pickReason(tone) {
+      const matches = tone
+        ? reasons.filter((reason) => reason.tone.toLowerCase() === tone.toLowerCase())
+        : reasons;
+      const pool = matches.length ? matches : reasons;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
 
     async function loadTones() {
       try {
-        const res = await fetch('/tones');
-        const data = await res.json();
-        for (const tone of data.tones) {
+        const [profileRes, reasonsRes] = await Promise.all([
+          fetch('profile.json'),
+          fetch('reasons.json')
+        ]);
+        profile = await profileRes.json();
+        const classicReasons = await reasonsRes.json();
+        const personalReasons = normalizeReasons(profile.reasons || [], profile.defaultTone || 'personal');
+        reasons = [...personalReasons, ...normalizeReasons(classicReasons)];
+
+        if (profile.signature) {
+          signatureEl.textContent = profile.signature;
+        }
+
+        for (const tone of unique(reasons.map((reason) => reason.tone))) {
           const opt = document.createElement('option');
           opt.value = tone;
           opt.textContent = tone;
           toneEl.appendChild(opt);
         }
       } catch (err) {
-        console.error('Could not load tones', err);
+        console.error('Could not load static data', err);
+        reasonEl.textContent = 'The static data said no to loading. Try redeploying.';
       }
     }
 
-    async function getNo() {
-      const tone = toneEl.value;
-      const url = tone ? `/no?tone=${encodeURIComponent(tone)}` : '/no';
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        reasonEl.textContent = data.reason;
-        metaEl.textContent = [...new Set([data.tone, ...(data.tags || [])])].filter(Boolean).join(' · ');
-        if (data.signature) signatureEl.textContent = data.signature;
-      } catch (err) {
-        reasonEl.textContent = 'Even the server said no. Try again.';
-        metaEl.textContent = '';
+    function getNo() {
+      if (!reasons.length) {
+        return;
       }
+
+      const tone = toneEl.value;
+      const reason = pickReason(tone);
+      reasonEl.textContent = reason.text;
+      metaEl.textContent = unique([reason.tone, ...reason.tags]).join(' · ');
     }
 
     document.getElementById('another').addEventListener('click', getNo);
@@ -250,8 +292,7 @@
       }
     });
 
-    loadTones();
-    getNo();
+    loadTones().then(getNo);
   </script>
 </body>
 </html>
